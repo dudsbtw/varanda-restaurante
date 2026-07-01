@@ -51,4 +51,4 @@ Projeto hospedado na [Vercel](https://vercel.com) com deploy automático via pus
 
 ---
 
-Desenvolvido por [Eduardo Frois](https://github.com/seuusuario)
+Desenvolvido por [Eduardo Frois](https://www.linkedin.com/in/eduardo-frois)
