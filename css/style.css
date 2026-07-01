@@ -1,0 +1,877 @@
+/* ================================================
+   VARANDA RESTAURANTE — style.css
+   ================================================
+   1.  Reset & Base
+   2.  Tokens (variáveis CSS)
+   3.  Tipografia
+   4.  Componentes reutilizáveis (btn, eyebrow)
+   5.  Nav
+   6.  Hero
+   7.  Sobre
+   8.  Cardápio
+   9.  Galeria
+   10. Reserva
+   11. Footer
+   12. WhatsApp float
+   13. Animações / Reveal
+   14. Toast
+   ================================================ */
+
+
+/* ─── 1. RESET & BASE ─────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--areia);
+  color: var(--texto);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+
+/* ─── 2. TOKENS ───────────────────────────────── */
+
+:root {
+  /* Cores */
+  --areia:          #F0E6CF;
+  --verde-escuro:   #1A2718;
+  --verde-fundo:    #0e1a0c;
+  --ambar:          #C96B2A;
+  --ambar-hover:    #b05a20;
+  --texto:          #2A2320;
+  --texto-muted:    #7A6E65;
+  --borda:          #DDD3BC;
+  --branco:         #FAFAF8;
+
+  /* Tipografia */
+  --font-display:   'Cormorant Garamond', Georgia, serif;
+  --font-body:      'Jost', system-ui, sans-serif;
+
+  /* Espaçamentos responsivos */
+  --gap-sm:  clamp(1rem,   3vw, 2rem);
+  --gap-md:  clamp(2rem,   5vw, 4rem);
+  --gap-lg:  clamp(4rem,   8vw, 8rem);
+
+  /* Layout */
+  --max-w:   1280px;
+  --pad-x:   clamp(1.25rem, 5vw, 4rem);
+}
+
+
+/* ─── 3. TIPOGRAFIA ───────────────────────────── */
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
+h2 { font-size: clamp(2rem,   5vw,  3.5rem); }
+h3 { font-size: clamp(1.2rem, 2vw,  1.5rem); }
+
+p {
+  font-size: clamp(0.875rem, 1.5vw, 1rem);
+  color: var(--texto-muted);
+  line-height: 1.75;
+}
+
+.eyebrow {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ambar);
+  margin-bottom: 0.75rem;
+}
+
+.eyebrow--light {
+  color: rgba(240, 230, 207, 0.45);
+}
+
+
+/* ─── 4. COMPONENTES REUTILIZÁVEIS ────────────── */
+
+/* Botões */
+.btn {
+  display: inline-block;
+  padding: 0.85rem 2rem;
+  font-family: var(--font-body);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border-radius: 2px;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.btn--amber {
+  background: var(--ambar);
+  color: var(--branco);
+}
+.btn--amber:hover {
+  background: var(--ambar-hover);
+}
+
+.btn--outline {
+  border: 1px solid var(--areia);
+  color: var(--areia);
+}
+.btn--outline:hover {
+  background: var(--areia);
+  color: var(--verde-escuro);
+}
+
+.btn--full {
+  width: 100%;
+  text-align: center;
+}
+
+
+/* ─── 5. NAV ──────────────────────────────────── */
+
+.nav {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 100;
+  padding: 1.25rem var(--pad-x);
+  transition: background 0.35s ease, box-shadow 0.35s ease;
+}
+
+.nav.scrolled {
+  background: var(--verde-escuro);
+  box-shadow: 0 2px 24px rgba(0, 0, 0, 0.2);
+}
+
+.nav__inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.nav__logo {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: var(--branco);
+  z-index: 110;
+  position: relative;
+}
+
+.nav__links {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+.nav__links a {
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(250, 250, 248, 0.75);
+  transition: color 0.2s;
+}
+
+.nav__links a:hover {
+  color: var(--branco);
+}
+
+.nav__cta {
+  background: var(--ambar);
+  color: var(--branco) !important;
+  padding: 0.6rem 1.25rem;
+  border-radius: 2px;
+}
+
+.nav__cta:hover {
+  background: var(--ambar-hover) !important;
+}
+
+/* Hamburger */
+.nav__toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 4px;
+  z-index: 110;
+  position: relative;
+}
+
+.nav__toggle span {
+  display: block;
+  width: 24px;
+  height: 1.5px;
+  background: var(--branco);
+  border-radius: 2px;
+  transition: transform 0.28s ease, opacity 0.2s ease;
+}
+
+.nav__toggle.open span:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+.nav__toggle.open span:nth-child(2) {
+  opacity: 0;
+}
+.nav__toggle.open span:nth-child(3) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+
+/* ─── 6. HERO ─────────────────────────────────── */
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+.hero__content {
+  background: var(--verde-escuro);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: calc(var(--gap-lg) + 80px) var(--pad-x) var(--gap-lg);
+}
+
+.hero__eyebrow {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ambar);
+  margin-bottom: 1.5rem;
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 10vw, 11rem);
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  color: var(--areia);
+  line-height: 1;
+  margin-bottom: 1.25rem;
+}
+
+.hero__sub {
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 2vw, 1.3rem);
+  font-style: italic;
+  font-weight: 300;
+  color: rgba(240, 230, 207, 0.55);
+  margin-bottom: 2.5rem;
+}
+
+.hero__img {
+  overflow: hidden;
+  position: relative;
+}
+
+.hero__img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 8s ease;
+}
+
+.hero__img:hover img {
+  transform: scale(1.04);
+}
+
+
+/* ─── 7. SOBRE ────────────────────────────────── */
+
+.sobre {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: var(--gap-md);
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: var(--gap-lg) var(--pad-x);
+}
+
+.sobre__img {
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.sobre__img img {
+  width: 100%;
+  height: 520px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.sobre__img:hover img {
+  transform: scale(1.03);
+}
+
+.sobre__content h2 {
+  color: var(--texto);
+  margin-bottom: 1.25rem;
+}
+
+.sobre__content p {
+  margin-bottom: 1rem;
+}
+
+.sobre__nums {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--borda);
+}
+
+.sobre__num {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.sobre__num strong {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--ambar);
+  line-height: 1;
+}
+
+.sobre__num span {
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texto-muted);
+}
+
+
+/* ─── 8. CARDÁPIO ─────────────────────────────── */
+
+.cardapio {
+  background: var(--verde-escuro);
+  padding: var(--gap-lg) var(--pad-x);
+}
+
+.cardapio__header {
+  text-align: center;
+  margin-bottom: var(--gap-md);
+  max-width: var(--max-w);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cardapio__header h2 {
+  color: var(--areia);
+  margin-bottom: 0.75rem;
+}
+
+.cardapio__header p {
+  color: rgba(240, 230, 207, 0.45);
+}
+
+.cardapio__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+/* Card de prato */
+.prato {
+  background: var(--verde-escuro);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.prato__img-wrap {
+  overflow: hidden;
+}
+
+.prato__img-wrap img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  transition: transform 0.55s ease;
+}
+
+.prato:hover .prato__img-wrap img {
+  transform: scale(1.06);
+}
+
+.prato__info {
+  padding: 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.prato__cat {
+  font-family: var(--font-body);
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ambar);
+  margin-bottom: 0.4rem;
+}
+
+.prato__info h3 {
+  color: var(--areia);
+  margin-bottom: 0.5rem;
+}
+
+.prato__info p {
+  color: rgba(240, 230, 207, 0.45);
+  font-size: 0.85rem;
+  flex: 1;
+}
+
+.prato__preco {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  color: var(--ambar);
+  margin-top: 1.25rem;
+}
+
+/* Card CTA do cardápio */
+.prato--cta {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 320px;
+  background: rgba(255, 255, 255, 0.025);
+}
+
+.prato__cta-inner {
+  padding: 2rem;
+  text-align: center;
+}
+
+.prato--cta h3 {
+  color: var(--areia);
+  margin-bottom: 0.75rem;
+}
+
+.prato--cta p {
+  color: rgba(240, 230, 207, 0.45);
+  margin-bottom: 1.75rem;
+}
+
+
+/* ─── 9. GALERIA ──────────────────────────────── */
+
+.galeria {
+  padding: var(--gap-lg) var(--pad-x);
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+.galeria__header {
+  margin-bottom: var(--gap-md);
+}
+
+.galeria__header h2 {
+  color: var(--texto);
+}
+
+.galeria__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.galeria__item {
+  overflow: hidden;
+  border-radius: 2px;
+}
+
+.galeria__item img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.galeria__item:hover img {
+  transform: scale(1.06);
+}
+
+/* Item 2 colunas */
+.galeria__item--lg {
+  grid-column: span 2;
+}
+
+.galeria__item--lg img {
+  height: 260px;
+}
+
+
+/* ─── 10. RESERVA ─────────────────────────────── */
+
+.reserva {
+  background: var(--verde-escuro);
+  padding: var(--gap-lg) var(--pad-x);
+}
+
+.reserva__inner {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap-md);
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+.reserva__info h2 {
+  color: var(--areia);
+  margin-bottom: 2rem;
+}
+
+.reserva__dados {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.reserva__dado strong {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ambar);
+  margin-bottom: 0.4rem;
+}
+
+.reserva__dado p {
+  color: rgba(240, 230, 207, 0.6);
+  line-height: 1.7;
+}
+
+/* Caixa do formulário */
+.reserva__form {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+/* Aviso ilustrativo */
+.form__aviso {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background: rgba(201, 107, 42, 0.15);
+  border-bottom: 1px solid rgba(201, 107, 42, 0.25);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ambar);
+}
+
+.form__aviso svg {
+  flex-shrink: 0;
+  opacity: 0.85;
+}
+
+/* Área dos campos */
+.form__inner {
+  padding: 2.5rem;
+}
+
+.form__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+label {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(240, 230, 207, 0.55);
+}
+
+input,
+select,
+textarea {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 2px;
+  padding: 0.75rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  color: var(--areia);
+  outline: none;
+  transition: border-color 0.2s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgba(240, 230, 207, 0.28);
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: var(--ambar);
+}
+
+select option {
+  background: var(--verde-escuro);
+  color: var(--areia);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 84px;
+}
+
+
+/* ─── 11. FOOTER ──────────────────────────────── */
+
+.footer {
+  background: var(--verde-fundo);
+  padding: var(--gap-md) var(--pad-x) var(--gap-sm);
+}
+
+.footer__inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: var(--gap-md);
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding-bottom: var(--gap-sm);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: var(--gap-sm);
+}
+
+.footer__logo {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  color: var(--areia);
+  margin-bottom: 0.75rem;
+}
+
+.footer__brand p {
+  font-size: 0.85rem;
+  color: rgba(240, 230, 207, 0.35);
+  line-height: 1.7;
+}
+
+.footer__col {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 0.25rem;
+}
+
+.footer__col strong {
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(240, 230, 207, 0.35);
+  margin-bottom: 0.25rem;
+}
+
+.footer__col a {
+  font-size: 0.85rem;
+  color: rgba(240, 230, 207, 0.5);
+  transition: color 0.2s;
+}
+
+.footer__col a:hover {
+  color: var(--areia);
+}
+
+/* Botões de redes sociais (sem link real) */
+.footer__social-btn {
+  font-size: 0.85rem;
+  color: rgba(240, 230, 207, 0.5);
+  transition: color 0.2s;
+  text-align: left;
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+}
+
+.footer__social-btn:hover {
+  color: var(--areia);
+}
+
+.footer__copy {
+  max-width: var(--max-w);
+  margin: 0 auto;
+}
+
+.footer__copy p {
+  font-size: 0.75rem;
+  color: rgba(240, 230, 207, 0.22);
+}
+
+.footer__copy a {
+  color: var(--ambar);
+}
+
+.footer__copy em {
+  color: rgba(240, 230, 207, 0.18);
+  font-style: normal;
+}
+
+
+/* ─── 12. WHATSAPP FLOAT ──────────────────────── */
+
+.whatsapp-float {
+  position: fixed;
+  bottom: 1.75rem;
+  right: 1.75rem;
+  width: 56px;
+  height: 56px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 16px rgba(37, 211, 102, 0.35);
+  z-index: 90;
+  color: #fff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  border: none;
+  cursor: pointer;
+}
+
+.whatsapp-float:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 22px rgba(37, 211, 102, 0.5);
+}
+
+
+/* ─── 13. ANIMAÇÕES / REVEAL ──────────────────── */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Respeita preferência de movimento reduzido */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .hero__img img,
+  .prato__img-wrap img,
+  .galeria__item img,
+  .sobre__img img {
+    transition: none;
+  }
+}
+
+
+/* ─── 14. TOAST ───────────────────────────────── */
+
+.toast {
+  position: fixed;
+  bottom: 5.5rem;
+  right: 1.75rem;
+  background: var(--verde-fundo);
+  color: var(--areia);
+  border: 1px solid rgba(201, 107, 42, 0.4);
+  border-radius: 4px;
+  padding: 0.75rem 1.25rem;
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  max-width: 260px;
+  z-index: 200;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}

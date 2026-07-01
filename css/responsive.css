@@ -1,0 +1,211 @@
+/* ================================================
+   VARANDA RESTAURANTE — responsive.css
+   ================================================
+   Breakpoints:
+   · Tablet:  max-width 1024px
+   · Mobile:  max-width 768px
+   · Pequeno: max-width 480px
+   ================================================ */
+
+
+/* ─── TABLET (≤ 1024px) ───────────────────────── */
+
+@media (max-width: 1024px) {
+
+  /* Cardápio: 2 colunas */
+  .cardapio__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Sobre: 1 coluna */
+  .sobre {
+    grid-template-columns: 1fr;
+  }
+
+  .sobre__img img {
+    height: 380px;
+  }
+
+  /* Galeria: 2 colunas */
+  .galeria__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .galeria__item--lg {
+    grid-column: span 1;
+  }
+
+  /* Reserva: 1 coluna */
+  .reserva__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .reserva__form {
+    max-width: 100%;
+  }
+
+  /* Footer: 2 colunas */
+  .footer__inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer__brand {
+    grid-column: span 2;
+  }
+}
+
+
+/* ─── MOBILE (≤ 768px) ────────────────────────── */
+
+@media (max-width: 768px) {
+
+  /* Hero: stack vertical */
+  .hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: 55vh 1fr;
+    min-height: 100svh;
+  }
+
+  .hero__img {
+    order: -1;
+  }
+
+  .hero__content {
+    order: 1;
+    padding: 2.5rem var(--pad-x);
+    align-items: flex-start;
+  }
+
+  .hero__title {
+    font-size: clamp(3.5rem, 18vw, 6rem);
+  }
+
+  /* Nav mobile: drawer lateral */
+  .nav__links {
+    position: fixed;
+    inset: 0 -100% 0 auto;
+    width: min(75vw, 300px);
+    background: var(--verde-escuro);
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 2rem 1.75rem;
+    gap: 2rem;
+    transition: right 0.32s ease;
+    box-shadow: -4px 0 24px rgba(0, 0, 0, 0.3);
+    /* Usa inset mas sobrescreve right */
+    inset: 0 auto 0 auto;
+    right: -100%;
+    left: auto;
+  }
+
+  .nav__links.open {
+    right: 0;
+  }
+
+  .nav__links a {
+    font-size: 0.9rem;
+    color: rgba(240, 230, 207, 0.8);
+  }
+
+  .nav__cta {
+    padding: 0.7rem 1.5rem;
+  }
+
+  .nav__toggle {
+    display: flex;
+  }
+
+  /* Overlay escuro quando menu aberto */
+  .nav__overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 99;
+  }
+
+  .nav__overlay.visible {
+    display: block;
+  }
+
+  /* Sobre: imagem menor */
+  .sobre__img img {
+    height: 280px;
+  }
+
+  .sobre__nums {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Cardápio: 1 coluna */
+  .cardapio__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .prato__img-wrap img {
+    height: 200px;
+  }
+
+  .prato--cta {
+    min-height: 220px;
+  }
+
+  /* Galeria: 1 coluna */
+  .galeria__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .galeria__item img,
+  .galeria__item--lg img {
+    height: 220px;
+  }
+
+  /* Form: 1 coluna */
+  .form__row {
+    grid-template-columns: 1fr;
+  }
+
+  .reserva__form {
+    padding: 1.75rem;
+  }
+
+  /* Footer: 1 coluna */
+  .footer__inner {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__brand {
+    grid-column: span 1;
+  }
+}
+
+
+/* ─── PEQUENO (≤ 480px) ───────────────────────── */
+
+@media (max-width: 480px) {
+
+  .hero__title {
+    font-size: clamp(3rem, 20vw, 4.5rem);
+  }
+
+  .sobre__nums {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .sobre__num:last-child {
+    grid-column: span 2;
+  }
+
+  .btn {
+    padding: 0.8rem 1.5rem;
+    font-size: 0.7rem;
+  }
+
+  .whatsapp-float {
+    bottom: 1.25rem;
+    right: 1.25rem;
+    width: 50px;
+    height: 50px;
+  }
+}
